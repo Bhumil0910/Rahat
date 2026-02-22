@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Sorry Page 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#1a0026,#330033,#4d004d,#660066);
+background-size:400% 400%;
+animation:gradientMove 15s ease infinite;
+color:white;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.page{
+width:90%;
+max-width:500px;
+padding:40px;
+border-radius:25px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+box-shadow:0 0 40px rgba(255,0,128,0.3);
+text-align:center;
+display:none;
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:28px;
+background:linear-gradient(45deg,#ff4da6,#ffd700);
+-webkit-background-clip:text;
+background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:25px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:25px;
+outline:none;
+text-align:center;
+}
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ff4da6,#ffd700);
+color:black;
+font-weight:bold;
+cursor:pointer;
+transition:0.4s;
+margin-top:15px;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px #ffd700;
+}
+
+.shayari{
+margin-top:20px;
+font-size:18px;
+line-height:1.9;
+font-style:italic;
+color:#ffd6f6;
+}
+
+.error{
+color:#ff4d4d;
+margin-top:10px;
+font-size:14px;
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+font-size:20px;
+color:#ff4da6;
+animation:float 7s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0.7;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Login Page -->
+<div class="page" id="loginPage" style="display:block;">
+<h1>Private Access 🔐</h1>
+<input type="text" id="username" placeholder="Enter Username">
+<input type="password" id="password" placeholder="Enter Password">
+<button onclick="checkLogin()">Login 💖</button>
+<div class="error" id="errorMsg"></div>
+</div>
+
+<!-- Front Page -->
+<div class="page" id="frontPage">
+<h1>I Am Sorry Riya 🤍</h1>
+<button onclick="openMain()">Click To Open 💌</button>
+</div>
+
+<!-- Main Page -->
+<div class="page" id="mainPage">
+<h1>For You 💖</h1>
+
+<div class="shayari">
+तेरी नाराज़गी भी कीमती है मेरे लिए,
+क्योंकि उसमें भी छुपा तेरा अपनापन होता है।
+गलती मेरी थी, ये दिल से इक़रार करता हूँ,
+तेरे होंठों पर फिर वही हँसी सज जाए,
+मेरा हर लम्हा बस यही इंतज़ार करता है। 🌸❤️
+
+<button onclick="playMusic()">Play Music 🎵</button>
+
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+<source src="C:\Users\BHUMIL CHAUHAN\Downloads\Raataan Lambiyan Shershaah 128 Kbps.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// 🔐 Change these credentials
+const correctUsername = "Riya";
+const correctPassword = "0910";
+
+function checkLogin(){
+let user = document.getElementById("username").value;
+let pass = document.getElementById("password").value;
+
+if(user === correctUsername && pass === correctPassword){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("frontPage").style.display="block";
+}else{
+document.getElementById("errorMsg").innerText="Wrong Username or Password 💔";
+}
+}
+
+function openMain(){
+document.getElementById("frontPage").style.display="none";
+document.getElementById("mainPage").style.display="block";
+}
+
+function playMusic(){
+document.getElementById("bgMusic").play();
+}
+
+/* Floating Hearts */
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*4+4)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,700);
+
+</script>
+
+</body>
+</html>
